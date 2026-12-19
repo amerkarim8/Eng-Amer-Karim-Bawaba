@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng Amer Karim — Bawaba | بوابة: باب على الليل</title>
+<meta name="description" content="بوابة: باب قديم على حيطة بالليل — اسحبه يفتح على حديقة أو بحر أو مدينة، ولكل مشهد صوته. من Eng Amer Karim.">
+<style>
+  :root{--ink:#f1ece2;--dim:#a99e8c;--line:rgba(226,208,178,.18);--accent:#d9b483;--bg:#0a0806}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(10,8,6,.95),rgba(10,8,6,.62));border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px}
+  .brand span{font-size:11.5px;color:var(--dim)}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:7px 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  nav button:hover{color:var(--ink);border-color:rgba(217,180,131,.5)}
+  nav button.on{color:#1c1409;background:var(--accent);border-color:var(--accent);font-weight:700}
+  main{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+  section{padding:26px 0 8px;scroll-margin-top:78px}
+  h1{font-size:clamp(23px,5.4vw,42px);margin:16px 0 6px;line-height:1.2}
+  h1 small{display:block;font-size:clamp(13px,3vw,17px);color:var(--dim);font-weight:400;margin-top:8px;line-height:1.7}
+  h2{font-size:clamp(17px,3.4vw,22px);margin:0 0 6px}
+  p{line-height:1.85;color:#dcd4c7;margin:8px 0}
+  .muted{color:var(--dim);font-size:13.5px}
+  .wall{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#070605;touch-action:none;box-shadow:0 22px 60px -30px #000}
+  #wall canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #view{z-index:1}
+  #door{z-index:2;touch-action:none;cursor:grab}
+  .hud{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(14,11,7,.76);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#f2e9d9}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.act{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;background:rgba(217,180,131,.12);color:var(--ink);border:1px solid rgba(217,180,131,.42);transition:.16s}
+  button.act:hover{background:rgba(217,180,131,.22)}
+  button.act.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+  button.act.gold{background:rgba(217,180,131,.9);color:#1c1409;border-color:var(--accent);font-weight:700}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+  .card{background:rgba(26,21,14,.6);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .card p{font-size:13.5px;margin:4px 0}
+  input[type=text]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(12,9,6,.85);color:var(--ink);font:inherit;font-size:14px}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:180px;overflow:auto}
+  .log div{border-right:2px solid rgba(217,180,131,.5);padding:4px 10px 4px 0;color:#ebe1d0}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 14px 40px;text-align:center;color:var(--dim);font-size:12.5px}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(16,12,8,.96);border:1px solid rgba(217,180,131,.45);color:#f7efe1;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){.bar{padding:10px 12px}nav button{padding:6px 10px;font-size:12px}.hud{left:8px;bottom:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Eng Amer Karim</b><span>بوابة · باب على الليل</span></div>
+    <nav id="nav">
+      <button data-go="s-door" class="on">الباب</button>
+      <button data-go="s-scenes">المشاهد</button>
+      <button data-go="s-plate">اللافتة</button>
+      <button data-go="s-about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-door">
+    <h1>بوابة
+      <small>باب قديم على حيطة بالليل. اسحبه بإيدك، وشوف اللي وراه.</small>
+    </h1>
+    <div class="wall" id="wall">
+      <canvas id="view"></canvas>
+      <canvas id="door"></canvas>
+      <div class="hud">
+        <span id="hudOpen">الباب: مقفول</span>
+        <span id="hudScene">المشهد: حديقة</span>
+        <span id="hudVisits">فتحات: 0</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="act gold" id="btnOpen">افتح الباب</button>
+      <button class="act" id="btnClose">اقفله</button>
+      <button class="act ghost" id="btnNextScene">غيّر المشهد</button>
+    </div>
+    <p class="muted">الباب بيتحرك مع سحبك بالظبط. لما يفتح، المشهد اللي وراه بيتحرك لوحده: ورق شجر، موج، أو نور مدينة.</p>
+  </section>
+
+  <section id="s-scenes">
+    <h2>المشاهد</h2>
+    <p>كل مشهد ورا الباب ليه لون وصوت مختلف. اختار واحد وشوف.</p>
+    <div class="grid" id="sceneGrid"></div>
+    <div class="log" id="visitLog"><div class="muted">لسه ما فتحتش.</div></div>
+  </section>
+
+  <section id="s-plate">
+    <h2>اللافتة</h2>
+    <p>اكتب كلمة على لافتة الباب، وهتفضل عليها.</p>
+    <input type="text" id="plateInput" maxlength="24" placeholder="مثال: البيت" aria-label="لافتة الباب">
+    <div class="tools">
+      <button class="act gold" id="btnPlate">علّق اللافتة</button>
+      <button class="act ghost" id="btnPlateClear">شيلها</button>
+    </div>
+    <div class="log" id="plateLog"></div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p>بوابة مشهد مرسوم بالكود على canvas. الحيطة والباب والضوء والمشاهد كلهم محسوبين في المتصفح، والأصوات كلها متولّدة بالكود، ومفيش صور ولا فيديو ولا أي شخص تاني في الموقع.</p>
+    <p>الموقع من تصميم وبرمجة <b>Eng Amer Karim</b>، وبيشتغل على الموبايل والكمبيوتر من غير تسجيل ولا بيانات بتتبعت لحد.</p>
+    <div class="grid">
+      <div class="card"><h3>حركة</h3><p class="muted">الباب بيتحرك، والمشهد وراه بيتحرك لوحده.</p></div>
+      <div class="card"><h3>تفاعل</h3><p class="muted">تسحب الباب وتغيّر المشهد وتعلّق لافتة.</p></div>
+      <div class="card"><h3>صوت</h3><p class="muted">صوت الباب وكل مشهد له صوته، كله متولّد هنا.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Eng Amer Karim</b> · بوابة · باب على الليل
+  <div class="muted" style="margin-top:6px">مفيش صور ولا فيديو. كل حاجة مرسومة بالكود.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var wall=document.getElementById('wall');
+var cV=document.getElementById('view'),cD=document.getElementById('door');
+var V=cV.getContext('2d'),D=cD.getContext('2d');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+var open=0,target=0,t=0,dragging=false,dragStartX=0,dragStartOpen=0,scene=0,plate='',opens=0,leaves=[],waves2=[],lights=[],soundOn=false;
+var SCENES=[
+  {name:'حديقة',sky:[[12,24,16],[24,44,28]],glow:[170,220,150]},
+  {name:'بحر',sky:[[8,16,28],[14,32,48]],glow:[150,205,240]},
+  {name:'مدينة',sky:[[18,14,24],[40,28,36]],glow:[255,190,140]}
+];
+
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800);}
+
+function resize(){
+  var r=wall.getBoundingClientRect();
+  var h=Math.max(300,Math.min(Math.round(window.innerHeight*0.56),540));
+  wall.style.height=h+'px';
+  W=Math.round(r.width)||wall.clientWidth; H=h;
+  [cV,cD].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';});
+  V.setTransform(DPR,0,0,DPR,0,0);D.setTransform(DPR,0,0,DPR,0,0);
+  build();
+}
+window.addEventListener('resize',function(){clearTimeout(resize._t);resize._t=setTimeout(resize,160);});
+
+function doorway(){
+  var dw=Math.min(W*0.34,240), dh=Math.min(H*0.74,380);
+  return {x:(W-dw)/2,y:H-dh-H*0.08,w:dw,h:dh};
+}
+function build(){
+  leaves.length=0;
+  for(var i=0;i<26;i++)leaves.push({x:Math.random(),y:Math.random(),r:1+Math.random()*3,sp:0.03+Math.random()*0.09,ph:Math.random()*6});
+  waves2.length=0;
+  for(var w=0;w<24;w++)waves2.push({x:Math.random(),y:0.35+Math.random()*0.6,len:0.06+Math.random()*0.14,sp:0.02+Math.random()*0.06,a:0.06+Math.random()*0.16});
+  lights.length=0;
+  for(var l=0;l<40;l++)lights.push({x:Math.random(),y:0.35+Math.random()*0.5,s:1+Math.random()*2,ph:Math.random()*6});
+}
+
+function drawBehind(){
+  // wall
+  var wg=V.createLinearGradient(0,0,0,H);
+  wg.addColorStop(0,'#141110');wg.addColorStop(1,'#0a0807');
+  V.fillStyle=wg;V.fillRect(0,0,W,H);
+  V.globalCompositeOperation='destination-over';
+  V.fillStyle='rgba(10,8,7,1)';
+  V.fillRect(0,0,W,H);
+  V.globalCompositeOperation='source-over';
+  // brick texture
+  V.strokeStyle='rgba(60,50,42,0.35)';V.lineWidth=1;
+  for(var by=0;by<H;by+=26){
+    V.beginPath();V.moveTo(0,by);V.lineTo(W,by);V.stroke();
+    for(var bx=((by/26)%2)*30;bx<W;bx+=60){
+      V.beginPath();V.moveTo(bx,by);V.lineTo(bx,by+26);V.stroke();
+    }
+  }
+
+  var d=doorway();
+  var sc=SCENES[scene];
+  V.save();
+  V.beginPath();V.rect(d.x,d.y,d.w,d.h);V.clip();
+  var g=V.createLinearGradient(0,d.y,0,d.y+d.h);
+  g.addColorStop(0,'rgb('+sc.sky[0].join(',')+')');
+  g.addColorStop(1,'rgb('+sc.sky[1].join(',')+')');
+  V.fillStyle=g;V.fillRect(d.x,d.y,d.w,d.h);
+  var gl=V.createRadialGradient(d.x+d.w*0.5,d.y+d.h*0.42,4,d.x+d.w*0.5,d.y+d.h*0.42,d.w*1.3);
+  gl.addColorStop(0,'rgba('+sc.glow.join(',')+',0.30)');
+  gl.addColorStop(1,'rgba(0,0,0,0)');
+  V.fillStyle=gl;V.fillRect(d.x,d.y,d.w,d.h);
+  if(scene===0){
+    for(var i=0;i<leaves.length;i++){
+      var lf=leaves[i];
+      lf.y+=lf.sp*0.012; if(lf.y>1)lf.y=0;
+      var lx=d.x+lf.x*d.w+Math.sin(t+lf.ph)*6;
+      var ly=d.y+lf.y*d.h;
+      V.beginPath();V.fillStyle='rgba(150,210,140,0.45)';
+      V.ellipse(lx,ly,lf.r*2,lf.r*0.8,Math.sin(t+lf.ph),0,6.284);V.fill();
+    }
+    V.fillStyle='rgba(10,22,14,0.9)';
+    V.fillRect(d.x,d.y+d.h*0.78,d.w,d.h*0.22);
+  }else if(scene===1){
+    for(var w=0;w<waves2.length;w++){
+      var wv=waves2[w];
+      wv.x+=wv.sp*0.02; if(wv.x>1.2)wv.x=-0.2;
+      V.beginPath();V.strokeStyle='rgba(180,225,250,'+wv.a+')';V.lineWidth=1.2;
+      var y=d.y+wv.y*d.h,x0=d.x+wv.x*d.w,x1=x0+wv.len*d.w;
+      V.moveTo(x0,y);V.quadraticCurveTo((x0+x1)/2,y-3,x1,y);V.stroke();
+    }
+  }else{
+    for(var l=0;l<lights.length;l++){
+      var lt=lights[l];
+      var lx2=d.x+lt.x*d.w, ly2=d.y+lt.y*d.h;
+      var tw=0.5+0.5*Math.sin(t*2+lt.ph);
+      V.beginPath();V.fillStyle='rgba(255,205,150,'+(0.35+tw*0.5)+')';
+      V.arc(lx2,ly2,lt.s,0,6.284);V.fill();
+    }
+    V.fillStyle='rgba(12,10,14,0.92)';
+    V.fillRect(d.x,d.y+d.h*0.66,d.w,d.h*0.34);
+  }
+  V.restore();
+  // light spilling from doorway
+  var d2=doorway();
+  var spill=V.createRadialGradient(d2.x+d2.w/2,d2.y+d2.h*0.6,10,d2.x+d2.w/2,d2.y+d2.h*0.6,d2.w*(0.9+open*1.4));
+  spill.addColorStop(0,'rgba('+SCENES[scene].glow.join(',')+','+(0.10+open*0.28)+')');
+  spill.addColorStop(1,'rgba(0,0,0,0)');
+  V.fillStyle=spill;V.fillRect(0,0,W,H);
+  document.getElementById('hudScene').textContent='المشهد: '+SCENES[scene].name;
+  document.getElementById('hudOpen').textContent='الباب: '+(open<0.08?'مقفول':(open>0.92?'مفتوح':'بين و بين'));
+}
+
+function drawDoorwayFrame(){
+  var d=doorway();
+  D.clearRect(0,0,W,H);
+  // frame
+  D.strokeStyle='rgba(70,52,36,1)';D.lineWidth=10;
+  D.strokeRect(d.x-5,d.y-5,d.w+10,d.h+10);
+  // door leaf swinging
+  var ang=-open*1.35;
+  D.save();
+  D.translate(d.x, d.y);
+  D.transform(1,0,0,1,0,0);
+  var wLeaf=d.w*Math.cos(ang);
+  D.beginPath();
+  D.moveTo(0,0);
+  D.lineTo(wLeaf,0);
+  D.lineTo(wLeaf,d.h);
+  D.lineTo(0,d.h);
+  D.closePath();
+  var dg=D.createLinearGradient(0,0,wLeaf,0);
+  dg.addColorStop(0,'#2a1e14');dg.addColorStop(.5,'#3a2a1c');dg.addColorStop(1,'#241a11');
+  D.fillStyle=dg;D.fill();
+  D.strokeStyle='rgba(90,68,46,0.9)';D.lineWidth=2;D.stroke();
+  // panels
+  D.strokeStyle='rgba(90,68,46,0.55)';
+  var pw=Math.abs(wLeaf);
+  if(pw>20){
+    D.strokeRect(pw*0.14,d.h*0.10,pw*0.72,d.h*0.32);
+    D.strokeRect(pw*0.14,d.h*0.50,pw*0.72,d.h*0.38);
+  }
+  // handle
+  if(pw>26){
+    D.beginPath();D.fillStyle='rgba(220,190,140,0.95)';
+    D.arc(pw*0.86,d.h*0.52,5,0,6.284);D.fill();
+  }
+  // plate
+  if(plate&&pw>60){
+    D.save();
+    D.fillStyle='rgba(20,16,10,0.9)';
+    D.fillRect(pw*0.18,d.h*0.05,pw*0.64,d.h*0.09);
+    D.strokeStyle='rgba(217,180,131,0.6)';D.lineWidth=1.2;
+    D.strokeRect(pw*0.18,d.h*0.05,pw*0.64,d.h*0.09);
+    D.fillStyle='rgba(240,226,200,0.95)';
+    D.font='600 '+Math.max(10,Math.min(15,Math.round(d.w/16)))+'px "Segoe UI",Tahoma,sans-serif';
+    D.textAlign='center';
+    D.fillText(plate,pw*0.5,d.h*0.05+d.h*0.062,pw*0.6);
+    D.restore();
+  }
+  D.restore();
+}
+
+function posX(e){
+  var r=cD.getBoundingClientRect();
+  return (e.clientX-r.left)*(W/r.width);
+}
+cD.addEventListener('pointerdown',function(e){dragging=true;dragStartX=posX(e);dragStartOpen=open;try{cD.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+cD.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var dx=(posX(e)-dragStartX)/(W*0.35);
+  open=Math.max(0,Math.min(1,dragStartOpen+dx*1.4));
+  target=open;
+  e.preventDefault();
+});
+function up(){
+  if(!dragging)return;
+  dragging=false;
+  if(open>0.45){open=1;target=1;countOpen();doorSound();}
+  else {open=0;target=0;}
+}
+cD.addEventListener('pointerup',up);cD.addEventListener('pointercancel',up);cD.addEventListener('pointerleave',up);
+
+function countOpen(){
+  opens++;
+  document.getElementById('hudVisits').textContent='فتحات: '+opens;
+  var log=document.getElementById('visitLog');
+  if(log.querySelector('.muted'))log.innerHTML='';
+  var el=document.createElement('div');
+  var n=new Date();
+  el.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+SCENES[scene].name;
+  log.insertBefore(el,log.firstChild);
+}
+
+var AC=null,master=null,ambGain=null,ambSrc=null;
+function ensureAudio(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0.8;master.connect(AC.destination);
+  return true;
+}
+function doorSound(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime;
+  var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+  o.type='sawtooth';o.frequency.setValueAtTime(120,now);
+  o.frequency.linearRampToValueAtTime(320,now+0.55);
+  f.type='bandpass';f.frequency.value=900;f.Q.value=3;
+  g.gain.setValueAtTime(0.0001,now);
+  g.gain.exponentialRampToValueAtTime(0.06,now+0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001,now+0.7);
+  o.connect(f);f.connect(g);g.connect(master);o.start(now);o.stop(now+0.8);
+}
+function ambience(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  if(ambSrc){try{ambSrc.stop();}catch(e){}}
+  var len=AC.sampleRate*2,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*0.4;
+  ambSrc=AC.createBufferSource();ambSrc.buffer=b;ambSrc.loop=true;
+  var f=AC.createBiquadFilter();
+  f.type='bandpass';
+  f.frequency.value=scene===0?900:(scene===1?420:240);
+  f.Q.value=0.7;
+  if(!ambGain){ambGain=AC.createGain();ambGain.connect(master);}
+  ambGain.gain.cancelScheduledValues(AC.currentTime);
+  ambGain.gain.linearRampToValueAtTime(soundOn?0.16:0,AC.currentTime+0.5);
+  ambSrc.connect(f);f.connect(ambGain);ambSrc.start();
+}
+document.getElementById('btnOpen').addEventListener('click',function(){
+  target=1;open=1;countOpen();doorSound();ambience();
+  if(!soundOn){soundOn=true;document.getElementById('btnOpen').textContent='افتح الباب';}
+  toast('الباب اتفتح');
+});
+document.getElementById('btnClose').addEventListener('click',function(){target=0;open=0;doorSound();toast('الباب اتقفل');});
+document.getElementById('btnNextScene').addEventListener('click',function(){
+  scene=(scene+1)%SCENES.length;
+  if(soundOn)ambience();
+  toast('المشهد: '+SCENES[scene].name);
+});
+var grid=document.getElementById('sceneGrid');
+SCENES.forEach(function(sc,idx){
+  var card=document.createElement('div');
+  card.className='card';
+  card.innerHTML='<h3>'+sc.name+'</h3><p class="muted">صوت مختلف وحركة مختلفة</p>';
+  var b=document.createElement('button');
+  b.className='act';b.textContent='افتح على '+sc.name;
+  b.addEventListener('click',function(){
+    scene=idx;target=1;open=1;countOpen();doorSound();
+    soundOn=true;ambience();
+    toast('المشهد: '+sc.name);
+  });
+  card.appendChild(b);grid.appendChild(card);
+});
+document.getElementById('btnPlate').addEventListener('click',function(){
+  var inp=document.getElementById('plateInput');
+  var v=(inp.value||'').trim();
+  if(!v){toast('اكتب كلمة الأول');return;}
+  plate=v;inp.value='';
+  var log=document.getElementById('plateLog');
+  var el=document.createElement('div');
+  var n=new Date();
+  el.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+v;
+  log.insertBefore(el,log.firstChild);
+  toast('اللافتة اتعلقت');
+});
+document.getElementById('btnPlateClear').addEventListener('click',function(){
+  plate='';document.getElementById('plateLog').innerHTML='';toast('اللافتة اتشالت');
+});
+
+var navBtns=[].slice.call(document.querySelectorAll('#nav button'));
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    navBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  });
+});
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  t+=dt;
+  if(!dragging)open+=(target-open)*Math.min(1,dt*5);
+  drawBehind();
+  drawDoorwayFrame();
+  requestAnimationFrame(loop);
+}
+resize();
+setTimeout(function(){if(!W||!H)resize();requestAnimationFrame(loop);},30);
+window.__bawaba={state:function(){return {open:+open.toFixed(2),scene:SCENES[scene].name,opens:opens,plate:plate};},setOpen:function(v){open=v;target=v;},next:function(){scene=(scene+1)%SCENES.length;}};
+})();
+</script>
+</body>
+</html>
